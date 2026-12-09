@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134440-0BF2-RabieiConnectedCayleyDensityVGeTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(p\\) and \\(q\\) be distinct primes and let \\(u,v,a\\) be integers with \\(1\\le u\\le v\\), \\(v\\ge 2\\), and \\(a\\ge 1\\). Set \\(G=(C_{p^u}\\times C_{p^v})\\times C_{q^a}\\), \\(Q=q^a\\), \\(N=p^{u+v}Q\\), and \\(W=p^vQ\\). For each \\(s\\ne e\\), put\n\\[\n c_G(s)=\\bigl|\\{x\\in G:\\langle x\\rangle\\subseteq\\langle sx\\rangle\\text{ or }\\langle sx\\rangle\\subseteq\\langle x\\rangle\\}\\bigr|.\n\\]\nThe connected intersection density of the ordinary undirected power graph is\n\\[\n \\rho_{\\mathrm{gen}}(G)=\n \\max_{\\substack{S=S^{-1}\\subseteq G\\setminus\\{e\\}\\\\\\langle S\\rangle=G}}\n \\frac{\\sum_{s\\in S}c_G(s)}{|G|\\,|S|}.\n\\]\n\nDefine \\(E_{r,h}=p^{\\min(r,(u-h)_+)+\\min(r,(v-h)_+)}\\), where \\(x_+=\\max(x,0)\\). For \\(1\\le r\\le v\\) and \\(1\\le h<v\\), put\n\\[\n \\mu_{r,h}=(E_{r,h}-E_{r-1,h})-(E_{r,h+1}-E_{r-1,h+1}),\\qquad\n C_{r,h}=p^r+(p-1)p^{r-1}\\sum_{j=1}^{h}p^{\\min(j,u)+\\min(j,v)}.\n\\]\nSet \\((\\nu_0,\\delta_0)=(1,0)\\) and, for \\(1\\le b\\le a\\), set \\((\\nu_b,\\delta_b)=((q-1)q^{b-1},q^{b-1})\\). Write \\(w_{r,h,b}=QC_{r,h}-2p^{r-1}\\delta_b\\), and let\n\\[\n I=\\{(r,h,b):1\\le r\\le v,\\ 1\\le h<v,\\ 0\\le b\\le a,\\ \\mu_{r,h}>0\\},\\qquad\n L=\\{N\\}\\cup\\{w_{r,h,b}:(r,h,b)\\in I,\\ w_{r,h,b}>W\\}.\n\\]\nWith both sums over the triples in \\(I\\) having \\(w_{r,h,b}\\ge t\\), set\n\\[\n M(t)=Q-1+\\sum_{\\substack{(r,h,b)\\in I\\\\w_{r,h,b}\\ge t}}\\mu_{r,h}\\nu_b,\\qquad\n Z(t)=N(Q-1)+\\sum_{\\substack{(r,h,b)\\in I\\\\w_{r,h,b}\\ge t}}\\mu_{r,h}\\nu_b w_{r,h,b}.\n\\]\nLet \\(B\\) consist of \\((4,4W)\\) and, when \\(p=2\\) and \\(u=1\\), also \\((3,2W+2Q)\\). Show that\n\\[\n \\rho_{\\mathrm{gen}}(G)=\n \\max_{(t,(k,\\beta))\\in L\\times B}\\frac{Z(t)+\\beta}{N(M(t)+k)}\n \\qquad\\text{and}\\qquad\n |L\\times B|\\le 2\\bigl(1+v(v-1)(a+1)\\bigr).\n\\]",
+          "title": "Connected intersection density for a rank-two primary factor and a coprime cyclic factor (Rabiei–Iranmanesh, v ≥ 2)",
+          "value": "The formula gives the exact largest proportion of Cayley edges retained in the undirected power graph. Its finite maximum is indexed by arithmetic parameters, with the stated bound on the number of candidates."
+        },
+        "zh": {
+          "statement": "设 \\(p,q\\) 是不同的素数，整数 \\(u,v,a\\) 满足 \\(1\\le u\\le v\\)、\\(v\\ge 2\\) 和 \\(a\\ge 1\\)。令 \\(G=(C_{p^u}\\times C_{p^v})\\times C_{q^a}\\)、\\(Q=q^a\\)、\\(N=p^{u+v}Q\\)、\\(W=p^vQ\\)。对每个 \\(s\\ne e\\)，令\n\\[\n c_G(s)=\\bigl|\\{x\\in G:\\langle x\\rangle\\subseteq\\langle sx\\rangle\\text{ 或 }\\langle sx\\rangle\\subseteq\\langle x\\rangle\\}\\bigr|.\n\\]\n普通无向幂图的连通交集密度定义为\n\\[\n \\rho_{\\mathrm{gen}}(G)=\n \\max_{\\substack{S=S^{-1}\\subseteq G\\setminus\\{e\\}\\\\\\langle S\\rangle=G}}\n \\frac{\\sum_{s\\in S}c_G(s)}{|G|\\,|S|}.\n\\]\n\n令 \\(E_{r,h}=p^{\\min(r,(u-h)_+)+\\min(r,(v-h)_+)}\\)，其中 \\(x_+=\\max(x,0)\\)。对 \\(1\\le r\\le v\\) 和 \\(1\\le h<v\\)，令\n\\[\n \\mu_{r,h}=(E_{r,h}-E_{r-1,h})-(E_{r,h+1}-E_{r-1,h+1}),\\qquad\n C_{r,h}=p^r+(p-1)p^{r-1}\\sum_{j=1}^{h}p^{\\min(j,u)+\\min(j,v)}.\n\\]\n令 \\((\\nu_0,\\delta_0)=(1,0)\\)，并对 \\(1\\le b\\le a\\) 令 \\((\\nu_b,\\delta_b)=((q-1)q^{b-1},q^{b-1})\\)。记 \\(w_{r,h,b}=QC_{r,h}-2p^{r-1}\\delta_b\\)，取\n\\[\n I=\\{(r,h,b):1\\le r\\le v,\\ 1\\le h<v,\\ 0\\le b\\le a,\\ \\mu_{r,h}>0\\},\\qquad\n L=\\{N\\}\\cup\\{w_{r,h,b}:(r,h,b)\\in I,\\ w_{r,h,b}>W\\}.\n\\]\n令\n\\[\n M(t)=Q-1+\\sum_{\\substack{(r,h,b)\\in I\\\\w_{r,h,b}\\ge t}}\\mu_{r,h}\\nu_b,\\qquad\n Z(t)=N(Q-1)+\\sum_{\\substack{(r,h,b)\\in I\\\\w_{r,h,b}\\ge t}}\\mu_{r,h}\\nu_b w_{r,h,b}.\n\\]\n令 \\(B\\) 含 \\((4,4W)\\)，并在 \\(p=2\\) 且 \\(u=1\\) 时再加入 \\((3,2W+2Q)\\)。证明\n\\[\n \\rho_{\\mathrm{gen}}(G)=\n \\max_{(t,(k,\\beta))\\in L\\times B}\\frac{Z(t)+\\beta}{N(M(t)+k)}\n \\qquad\\text{且}\\qquad\n |L\\times B|\\le 2\\bigl(1+v(v-1)(a+1)\\bigr).\n\\]",
+          "title": "秩二素数幂群与互素循环因子直积的连通交集密度（Rabiei–Iranmanesh，v ≥ 2）",
+          "value": "公式给出连通凯莱图中属于无向幂图的边的最大比例。有限最大值由算术参数索引，候选数满足所列上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zahra Rabiei",
+          "Mohammad A. Iranmanesh"
+        ],
+        "locator": "arXiv:2611.26732v1, unnumbered Open problem after Table 1, printed p. 14, restricted to v ≥ 2. Proposition 1.2 and Definition 1.4, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Rabiei and Iranmanesh define the density and ask for a closed formula for all 1 ≤ u ≤ v. Their Appendix A provides an exact inverse-orbit algorithm. AFTD OP-2165 settles u = v = 1. The TrureTuring contributors give the stated parameter formula and candidate bound for v ≥ 2 in RabieiConnectedCayleyDensity.result.",
+        "revision": "cf62e90cf7d9b32c52ccd565910fb6009c057c41",
+        "sha256": "0c4fe26e6c07997f15a97c9d174f0f5d74be80d1b0849515fed4ed795b97f446"
+      },
+      "state": "preparing",
+      "target_digest": "69bd38b5ad7c3d3514a9b115b48c35dda72688e893f05996d90780ba572f9bd2"
+    }
+  }
 }

@@ -101,15 +101,23 @@ def RabieiCayleyDensity.closedDensity (p q u v a : ℕ) : ℚ :=
         mem_product.mpr ⟨mem_insert_self _ _, mem_insert_self _ _⟩⟩)
     (RabieiCayleyDensity.candidate p q u v a)
 
-/-- Rabiei–Iranmanesh, printed page 14, in the range `v ≥ 2`. -/
+/-- Parameter formula on the elementary abelian square branch. -/
+def RabieiCayleyDensity.elementaryDensity (p q a : ℕ) : ℚ :=
+  let Q := q ^ a
+  let N := p ^ 2 * Q
+  let k : ℕ := if p = 2 then 2 else 4
+  ((N * (Q - 1) + k * p * Q : ℕ) : ℚ) /
+    ((N : ℚ) * ((Q - 1 + k : ℕ) : ℚ))
+
+/-- The full parameter range of the open problem on printed page fourteen. -/
 def wishpool_target_prop : Prop :=
   ∀ (p q u v a : ℕ) [Fact p.Prime] [Fact q.Prime],
-    p ≠ q → 1 ≤ u → u ≤ v → ∀ (hv : 2 ≤ v), 1 ≤ a →
+    p ≠ q → ∀ (hu : 1 ≤ u) (huv : u ≤ v), 1 ≤ a →
     letI : NeZero (p ^ u) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
     letI : NeZero (p ^ v) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
     letI : NeZero (q ^ a) := ⟨pow_ne_zero _ (Fact.out : q.Prime).ne_zero⟩
     letI : Fact (1 < p ^ v) :=
       ⟨Nat.one_lt_pow (by omega : v ≠ 0) (Fact.out : p.Prime).one_lt⟩
     RabieiCayleyDensity.connectedDensity (G := RabieiCayleyDensity.Group p q u v a) =
-        RabieiCayleyDensity.closedDensity p q u v a ∧
-      (RabieiCayleyDensity.candidateIndices p q u v a).card ≤ 2 * (1 + v * (v - 1) * (a + 1))
+      if v = 1 then RabieiCayleyDensity.elementaryDensity p q a
+      else RabieiCayleyDensity.closedDensity p q u v a

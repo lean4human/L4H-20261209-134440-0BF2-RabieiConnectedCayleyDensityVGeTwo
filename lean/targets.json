@@ -24,6 +24,30 @@
           "value": "两个分支覆盖论文所问的全部群，给出连通凯莱图中也属于普通无向幂图的边所占比例的精确最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "When the larger primary exponent is one, ordering forces the other to equal one. Otherwise the larger exponent is at least two. In that branch, height has positive lower bound and the zero cyclic order exponent is included.",
+        "correspondence": {
+          "conclusion": "The Lean proposition equates the source density to a parameter formula. It selects the elementary rational expression when the larger primary exponent is one and the finite layer maximum for the remaining parameters.",
+          "correspondence": "The common density matches Proposition One point Two and Definition One point Four. The two right hand sides are exact evaluations furnished by the respective fixed AFTD and Trureturing declarations.",
+          "definitions": "Printed page two defines ordinary power adjacency by cyclic subgroup membership and the connected intersection density by maximization over inverse closed generating sets omitting the identity. The frozen additive group implements these definitions with residue class groups and finite subsets.",
+          "hypotheses": "The frozen universal quantifiers include primality, distinct primes, positive smaller primary and cyclic exponents, and ordering of the primary exponents. These restrictions agree with the printed question.",
+          "reviewer": "site-review-W3vLxGtkr4KjEdUhcdpqezYWZWCNXUFwcwY0Y_WETbU",
+          "scope": "The two formula branches give a single answer to the entire printed question. The preregistered candidate count estimate accompanies the Trureturing result as a separate mathematical consequence.",
+          "source_statement": "The unnumbered question following Table One in the fixed preprint asks for a closed parameter formula for the connected intersection density of the specified product for all distinct primes and all positive ordered primary exponents and positive cyclic exponent."
+        },
+        "dependencies": "The frozen target imports Mathlib. The exact evaluations correspond to the fixed AFTD and Trureturing statements. The combined submission still needs the Lean correspondence between the frozen definitions and the fixed solution statements.",
+        "domains": "The natural exponent quantifiers with the stated lower bounds encode the source positive integers. The group is nontrivial and finite, and both closed evaluations are rational.",
+        "evidence": {
+          "audit_sha256": "916624bcda8ca522cb083908f444b3edaf847289ad9727760f780de9eb1abce6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9f1d492807004c1d81176f2f791f4d2bc2699a62b3242c2bcfbde8bdeb5ec66"
+        },
+        "nonvacuity": "The full set of nonidentity elements is an admissible generating set. The elementary denominator is positive, and the default generator pair and group order supply a high exponent candidate with positive denominator.",
+        "preparer": "site-publication-daa7f7360c503588e2ab1544d9ed5360017d5485",
+        "reviewer": "site-review-W3vLxGtkr4KjEdUhcdpqezYWZWCNXUFwcwY0Y_WETbU",
+        "source_sha256": "2dd463a073572d9a76ee2030a2c3b5b9adf7cd41faf5eac29519e22f968f92af",
+        "target_digest": "d3a8a03b1ceec72e73dea598b7c5db9139d0b29e40bd53670723fe0b57f45ff5"
+      },
       "source": {
         "authors": [
           "Zahra Rabiei",
@@ -35,7 +59,7 @@
         "revision": "daa7f7360c503588e2ab1544d9ed5360017d5485",
         "sha256": "2dd463a073572d9a76ee2030a2c3b5b9adf7cd41faf5eac29519e22f968f92af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3a8a03b1ceec72e73dea598b7c5db9139d0b29e40bd53670723fe0b57f45ff5"
     }
   }

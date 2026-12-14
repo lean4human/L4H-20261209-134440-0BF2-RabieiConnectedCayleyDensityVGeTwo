@@ -9,53 +9,25 @@ open D5.S3.Combinatorics.Graph.PowerGraphs.RabieiConnectedCayleyDensity
 
 private theorem rabiei_weight_eq {G : Type*} [AddCommGroup G] [Fintype G] (s : G) :
     RabieiCayleyDensity.weight s = weight s := by
-  unfold RabieiCayleyDensity.weight weight
-  first
-  | rfl
-  | apply congrArg Finset.card
-    exact Finset.filter_congr (fun _ _ => Iff.rfl)
+  rfl
 
 private theorem rabiei_connected_eq {G : Type*} [AddCommGroup G] [Fintype G] [Nontrivial G] :
     RabieiCayleyDensity.connectedDensity (G := G) = connectedDensity (G := G) := by
+  classical
   unfold RabieiCayleyDensity.connectedDensity connectedDensity
   apply Finset.sup'_congr
   · exact Finset.filter_congr (fun _ _ => Iff.rfl)
   · intro S _
     simp only [RabieiCayleyDensity.density, density, rabiei_weight_eq]
 
-private theorem rabiei_layers_eq (p u v a : ℕ) :
-    RabieiCayleyDensity.layers p u v a = layers p u v a := by
-  ext i
-  simp only [RabieiCayleyDensity.layers, layers, mem_filter, mem_product,
-    RabieiCayleyDensity.multiplicity, multiplicity, RabieiCayleyDensity.orderHeightCount,
-    killedAtHeight]
-
 private theorem rabiei_closed_eq (p q u v a : ℕ) :
     RabieiCayleyDensity.closedDensity p q u v a = closedDensity p q u v a := by
-  have hthresholds : RabieiCayleyDensity.thresholds p q u v a = thresholds p q u v a := by
-    ext t
-    simp only [RabieiCayleyDensity.thresholds, thresholds, mem_insert, mem_filter, mem_image,
-      rabiei_layers_eq, RabieiCayleyDensity.groupSize, RabieiCayleyDensity.primitiveBound,
-      RabieiCayleyDensity.layerWeight, RabieiCayleyDensity.primaryWeight,
-      RabieiCayleyDensity.cyclicStrict, layerWeight, primaryWeight, cyclicStrict]
-  have hpatterns : RabieiCayleyDensity.generatorPatterns p q u v a = generatorPatterns p q u v a := by
-    unfold RabieiCayleyDensity.generatorPatterns generatorPatterns RabieiCayleyDensity.primitiveBound
-    by_cases h : p = 2 ∧ u = 1 <;> simp only [h, if_true, if_false]
-  have htotals (t : ℕ) :
-      RabieiCayleyDensity.thresholdTotals p q u v a t = thresholdTotals p q u v a t := by
-    have hselected :
-        ((layers p u v a).filter (fun i => t ≤ RabieiCayleyDensity.layerWeight p q u v a i.1 i.2.1 i.2.2)) =
-          ((layers p u v a).filter (fun i => t ≤ layerWeight p q u v a i.1 i.2.1 i.2.2)) := by
-      exact Finset.filter_congr (fun _ _ => Iff.rfl)
-    unfold RabieiCayleyDensity.thresholdTotals thresholdTotals
-    dsimp only
-    rw [rabiei_layers_eq, hselected] <;> rfl
   unfold RabieiCayleyDensity.closedDensity closedDensity
   apply Finset.sup'_congr
-  · simp only [RabieiCayleyDensity.candidateIndices, candidateIndices, hthresholds, hpatterns]
+  · rfl
   · intro i _
-    simp only [RabieiCayleyDensity.candidate, candidate, htotals, RabieiCayleyDensity.groupSize,
-      Nat.cast_add]
+    simp only [RabieiCayleyDensity.candidate, candidate, Nat.cast_add]
+    rfl
 
 private abbrev RabieiSquare (p q a : ℕ) := RabieiCayleyDensity.Group p q 1 1 a
 
@@ -75,14 +47,13 @@ private theorem rabiei_square_layer {p q a b : ℕ} [Fact p.Prime] [Fact q.Prime
     RabieiCayleyDensity.weight ((z, y) : RabieiSquare p q a) =
       p * q ^ a - 2 * cyclicStrict q b := by
   have horder : addOrderOf z = p ^ 1 := by
-    rw [pow_one]
-    exact addOrderOf_eq_prime (rabiei_square_killed z) hz
+    simpa only [pow_one] using (addOrderOf_eq_prime (rabiei_square_killed z) hz)
   have hzero : z ∈ divisible p 0 (Primary p 1 1) := ⟨z, by simp⟩
   have hone : z ∉ divisible p 1 (Primary p 1 1) := by
     rintro ⟨x, hx⟩
     apply hz
     rw [← hx]
-    simpa only [pow_one] using rabiei_square_killed x
+    simpa only [nsmulAddMonoidHom_apply, pow_one] using rabiei_square_killed x
   rw [rabiei_weight_eq]
   have hw := weight_layer (a := a) hpq (le_rfl : (1 : ℕ) ≤ 1) (r := 1) (h := 0)
     (by decide) horder hzero hone hy
@@ -111,8 +82,8 @@ private def rabiei_orbit {G : Type*} [AddGroup G] [DecidableEq G] (x : G) : Fins
 private theorem rabiei_orbit_card {G : Type*} [AddGroup G] [DecidableEq G] (x : G) :
     (rabiei_orbit x).card = if x = -x then 1 else 2 := by
   by_cases h : x = -x
-  · rw [if_pos h, rabiei_orbit, insert_eq_of_mem (mem_singleton.mpr h), card_singleton]
-  · rw [if_neg h, rabiei_orbit, card_insert_of_notMem (fun hx => h (mem_singleton.mp hx)),
+  · rw [ite_eq_left h, rabiei_orbit, insert_eq_of_mem (mem_singleton.mpr h), card_singleton]
+  · rw [ite_eq_right h, rabiei_orbit, card_insert_of_notMem (fun hx => h (mem_singleton.mp hx)),
       card_singleton]
 
 private theorem rabiei_orbit_disjoint {G : Type*} [AddGroup G] [DecidableEq G] {x y : G}
@@ -139,13 +110,13 @@ private theorem rabiei_not_self_neg {p q a : ℕ} [Fact p.Prime]
   · exact hp2 h2
 
 private theorem rabiei_outside_line {p q a : ℕ} [Fact p.Prime]
-    (S : Finset (RabieiSquare p q a)) (hS : AddSubgroup.closure (S : Set _) = ⊤)
+    (S : Finset (RabieiSquare p q a)) (hS : AddSubgroup.closure (S : Set (RabieiSquare p q a)) = ⊤)
     (z : Primary p 1 1) : ∃ s ∈ S, s.1 ∉ AddSubgroup.zmultiples z := by
   classical
   by_contra! h
   let H := (AddSubgroup.zmultiples z).comap
     (AddMonoidHom.fst (Primary p 1 1) (ZMod (q ^ a)))
-  have hclosure : AddSubgroup.closure (S : Set _) ≤ H :=
+  have hclosure : AddSubgroup.closure (S : Set (RabieiSquare p q a)) ≤ H :=
     (AddSubgroup.closure_le H).mpr (fun s hs => h s hs)
   rw [hS] at hclosure
   have htop : AddSubgroup.zmultiples z = ⊤ := by
@@ -180,7 +151,7 @@ private theorem rabiei_primary_count {p q a : ℕ} [Fact p.Prime]
     rintro rfl
     exact hy' (AddSubgroup.neg_mem _ (AddSubgroup.mem_zmultiples _))
   by_cases hp2 : p = 2
-  · rw [if_pos hp2, ← Finset.card_pair hyx.symm]
+  · rw [ite_eq_left hp2, ← Finset.card_pair hyx.symm]
     apply Finset.card_le_card
     intro s hs
     simp only [mem_insert, mem_singleton] at hs
@@ -189,9 +160,9 @@ private theorem rabiei_primary_count {p q a : ℕ} [Fact p.Prime]
     · exact mem_filter.mpr ⟨hy, hy0⟩
   · have hcard : (rabiei_orbit x ∪ rabiei_orbit y).card = 4 := by
       rw [card_union_of_disjoint (rabiei_orbit_disjoint hyx hyneg), rabiei_orbit_card,
-        rabiei_orbit_card, if_neg (rabiei_not_self_neg hp2 x hx0),
-        if_neg (rabiei_not_self_neg hp2 y hy0)]
-    rw [if_neg hp2, ← hcard]
+        rabiei_orbit_card, ite_eq_right (rabiei_not_self_neg hp2 x hx0),
+        ite_eq_right (rabiei_not_self_neg hp2 y hy0)]
+    rw [ite_eq_right hp2, ← hcard]
     apply Finset.card_le_card
     intro s hs
     simp only [mem_union, rabiei_orbit, mem_insert, mem_singleton] at hs
@@ -276,8 +247,14 @@ private theorem rabiei_square_upper {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
         exact_mod_cast rabiei_square_weight_le hpq s (Finset.mem_filter.mp hs).2)
   have htotal : (∑ s ∈ S, (RabieiCayleyDensity.weight s : ℚ)) ≤
       A.card * (N : ℚ) + R.card * (W : ℚ) := by
-    rw [← Finset.sum_filter_add_sum_filter_not S (fun s => s.1 = 0), hAweights]
-    exact add_le_add_left hRweights _
+    have hsplit :
+        (∑ s ∈ A, (RabieiCayleyDensity.weight s : ℚ)) +
+          (∑ s ∈ R, (RabieiCayleyDensity.weight s : ℚ)) =
+        ∑ s ∈ S, (RabieiCayleyDensity.weight s : ℚ) :=
+      Finset.sum_filter_add_sum_filter_not S (fun s => s.1 = 0)
+        (fun s => (RabieiCayleyDensity.weight s : ℚ))
+    rw [← hsplit, hAweights]
+    exact add_le_add le_rfl hRweights
   have hN : 0 < N :=
     Nat.mul_pos (pow_pos (Fact.out : p.Prime).pos _) (pow_pos (Fact.out : q.Prime).pos _)
   have hNW : W ≤ N := by
@@ -286,8 +263,9 @@ private theorem rabiei_square_upper {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
   have hk : 0 < k := by dsimp only [k]; split <;> decide
   have hratio := rabiei_ratio_le (N := (N : ℚ)) (W := (W : ℚ)) (M := (M : ℚ))
     (k := (k : ℚ)) (m := (A.card : ℚ)) (n := (R.card : ℚ))
-    (by exact_mod_cast hN) (by exact_mod_cast hNW) (by positivity)
-    (by exact_mod_cast hk) (by positivity) (by exact_mod_cast hA) (by exact_mod_cast hR) htotal
+    (by exact_mod_cast hN) (by exact_mod_cast hNW)
+    (Nat.cast_nonneg _) (by exact_mod_cast hk) (Nat.cast_nonneg _)
+    (by exact_mod_cast hA) (by exact_mod_cast hR) htotal
   have hcard : A.card + R.card = S.card :=
     Finset.card_filter_add_card_filter_not (s := S) (fun s => s.1 = 0)
   unfold RabieiCayleyDensity.density RabieiCayleyDensity.elementaryDensity
@@ -338,8 +316,8 @@ private theorem rabiei_square_attains {p q a : ℕ} [Fact p.Prime] [Fact q.Prime
         exact Prod.ext (ZMod.neg_eq_self_mod_two _) (ZMod.neg_eq_self_mod_two _)
       have hxn : x = -x := Prod.ext (hneg x.1).symm (by simp [x])
       have hyn : y = -y := Prod.ext (hneg y.1).symm (by simp [y])
-      rw [if_pos hxn, if_pos hyn, if_pos hp2]
-    · rw [if_neg (rabiei_not_self_neg hp2 x hx), if_neg (rabiei_not_self_neg hp2 y hy), if_neg hp2]
+      rw [ite_eq_left hxn, ite_eq_left hyn, ite_eq_left hp2]
+    · rw [ite_eq_right (rabiei_not_self_neg hp2 x hx), ite_eq_right (rabiei_not_self_neg hp2 y hy), ite_eq_right hp2]
   refine ⟨A ∪ R, ⟨?_, ?_, ?_⟩, ?_⟩
   · intro h
     rcases Finset.mem_union.mp h with hA | hR'
@@ -356,7 +334,7 @@ private theorem rabiei_square_attains {p q a : ℕ} [Fact p.Prime] [Fact q.Prime
     · apply Finset.mem_union_right A
       simp only [R, mem_union, rabiei_orbit, mem_insert, mem_singleton] at hR' ⊢
       rcases hR' with (rfl | rfl) | (rfl | rfl) <;> simp
-  · let H := AddSubgroup.closure ((A ∪ R : Finset (RabieiSquare p q a)) : Set _)
+  · let H := AddSubgroup.closure ((A ∪ R : Finset (RabieiSquare p q a)) : Set (RabieiSquare p q a))
     have hxH : x ∈ H := AddSubgroup.subset_closure (by simp [R, rabiei_orbit])
     have hyH : y ∈ H := AddSubgroup.subset_closure (by simp [R, rabiei_orbit])
     apply top_unique
@@ -415,18 +393,17 @@ private theorem rabiei_elementary {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro p q u v a hp hq hpq hu huv ha
-  dsimp only
-  letI : NeZero (p ^ u) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
-  letI : NeZero (p ^ v) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
-  letI : NeZero (q ^ a) := ⟨pow_ne_zero _ hq.out.ne_zero⟩
-  letI : Fact (1 < p ^ v) := ⟨Nat.one_lt_pow (by omega : v ≠ 0) hp.out.one_lt⟩
+  let : NeZero (p ^ u) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
+  let : NeZero (p ^ v) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
+  let : NeZero (q ^ a) := ⟨pow_ne_zero _ hq.out.ne_zero⟩
+  let : Fact (1 < p ^ v) := ⟨Nat.one_lt_pow (by omega : v ≠ 0) hp.out.one_lt⟩
   by_cases hv : v = 1
   · have hu1 : u = 1 := by omega
     subst v
     subst u
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact rabiei_elementary hpq
-  · rw [if_neg hv, rabiei_connected_eq, rabiei_closed_eq]
+  · rw [ite_eq_right hv, rabiei_connected_eq, rabiei_closed_eq]
     have hv2 : 2 ≤ v := by omega
     have highProof : D5.S3.Combinatorics.Graph.PowerGraphs.RabieiConnectedCayleyDensity.claim :=
       D5.S3.Combinatorics.Graph.PowerGraphs.RabieiConnectedCayleyDensity.result
